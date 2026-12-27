@@ -24,7 +24,7 @@ def fixture(n):
                            json.dumps(lines), '["개"]', '[]', '{"memo":"가상"}']))
 
 
-def check(browser, name, data, expected, warnings=(), width=360):
+def check(browser, name, data, expected, warnings=(), width=360, blocked=False):
     page = browser.new_page(viewport=dict(width=width, height=780), is_mobile=True,
                             has_touch=True, accept_downloads=True)
     errors, external = [], []
@@ -41,17 +41,36 @@ def check(browser, name, data, expected, warnings=(), width=360):
     # A frozen read-only double. No browser storage is populated, even for fixtures.
     page.add_init_script("""
         window.fixture = %s;
+        window.writes = [];
+        const record = () => window.writes.push('write');
         Object.defineProperty(window,'localStorage',{get(){
           if(window.denied) throw Error('blocked');
-          return Object.freeze({getItem:k=>window.fixture[k] ?? null});
+          return new Proxy({getItem:k=>window.fixture[k] ?? null,
+                            setItem:record, removeItem:record, clear:record},
+                           {set:record, deleteProperty:record, defineProperty:record});
         }});
     """ % json.dumps(data))
     page.goto(URL)
     assert page.locator('#rows .row').count() == 5
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.locator('#download').bounding_box()['height'] >= 44
-    for warning in warnings:
-        assert warning in page.locator('section').inner_text(), warning
+    assert '자동저장 내용이 덮어' in page.inner_text('main')
+    notice = ['백업할 견적이 없습니다. 저장소 출처를 확인하세요.'] if blocked else []
+    assert page.inner_text('#issues').splitlines() == notice + list(warnings), name
+    for selector, n in zip(('#headers', '#lines'), expected):
+        assert page.inner_text(selector) == ('확인 불가' if n is None else f'{n:,}건')
+    if blocked:
+        attempts = []
+        page.on('download', lambda d: attempts.append(d))
+        assert page.is_disabled('#download')
+        page.evaluate('download()')
+        assert '차단' in page.inner_text('#status')
+        assert page.evaluate('window.fixture') == data and not page.evaluate('window.writes')
+        assert not attempts and not errors and not external
+        page.close()
+        print('PASS', name)
+        return
+    assert page.is_enabled('#download')
     with page.expect_download(timeout=4000) as event:
         page.tap('#download')
     download = event.value
@@ -62,10 +81,9 @@ def check(browser, name, data, expected, warnings=(), width=360):
     assert result['source']['app'] == '/estimate.html'
     diag = result['diagnostics']
     assert (diag['headerCount'], diag['lineCount']) == expected
-    if not warnings:
-        assert not diag['issues']
-    assert page.evaluate('window.fixture') == data
-    assert '원본이 일치' in page.inner_text('#status')
+    assert diag['issues'] == list(warnings) and diag['hasContent']
+    assert page.evaluate('window.fixture') == data and not page.evaluate('window.writes')
+    assert ('원본이 일치' if expected[0] else '전체 백업으로 사용하지 마세요') in page.inner_text('#status')
     if name == 'normal':
         page.screenshot(path='/tmp/tns-mobile.png', full_page=True)
         extra = []
@@ -92,15 +110,38 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
     check(browser, 'normal', fixture(1), (1, 2))
     check(browser, 'many', fixture(500), (500, 1000), width=412)
-    check(browser, 'empty arrays', fixture(0), (0, 0))
-    check(browser, 'empty storage', {}, (None, None), ['키 누락'], 320)
-    check(browser, 'missing', {KEYS[0]: '[]'}, (0, None), ['빈 배열', '키 누락'])
+    labels = ['견적 기본정보', '상세 품목', '단위 마스터', '품목 분류 규칙', '임시 견적']
+    missing = [label + ' · 키 누락' for label in labels]
+    check(browser, 'empty storage', {}, (None, None), missing, 320, blocked=True)
+    empty = fixture(0)
+    empty[KEYS[4]] = '{}'
+    check(browser, 'defaults only', empty, (0, 0), blocked=True)
+    check(browser, 'missing', {KEYS[0]: '[]'}, (0, None), missing[1:], blocked=True)
+    check(browser, 'draft only', fixture(0), (0, 0))
+    for i in range(5):
+        partial = fixture(1)
+        del partial[KEYS[i]]
+        issues = [missing[i]]
+        if i == 0:
+            issues.append('연결된 견적이 없는 품목 2건')
+        if i == 1:
+            issues.append('상세 품목이 없는 견적 1건')
+        check(browser, 'missing ' + KEYS[i], partial,
+              (None if i == 0 else 1, None if i == 1 else 2), issues)
     check(browser, 'broken', {KEYS[0]: '[{"잘림":', KEYS[1]: '', KEYS[2]: 'null'},
-          (None, None), ['JSON 오류', '빈 문자열', '형식 오류'], 320)
+          (None, None), ['견적 기본정보 · JSON 오류', '상세 품목 · 빈 문자열 · JSON 오류',
+                         '단위 마스터 · 형식 오류', *missing[3:],
+                         '견적과 품목의 연결을 확인할 수 없습니다.'], 320)
     bad = fixture(2)
     h, lines = [json.loads(bad[k]) for k in KEYS[:2]]
     bad[KEYS[0]] = json.dumps(h + [h[0], None])
     bad[KEYS[1]] = json.dumps([lines[0], lines[0], dict(estimate_id='orphan', line_no=1), {}])
-    check(browser, 'integrity', bad, (4, 4), ['견적 ID 중복', '품목 번호 중복',
-          '연결된 견적이 없는 품목', '상세 품목이 없는 견적', '품목의 견적 ID 누락'])
+    check(browser, 'integrity', bad, (4, 4), ['견적 ID 중복 1건', '견적 ID 누락 또는 오류 1건',
+          '동일 견적 내 품목 번호 중복 1건', '연결된 견적이 없는 품목 1건',
+          '품목 번호 누락 또는 오류 1건', '품목의 견적 ID 누락 또는 오류 1건', '상세 품목이 없는 견적 1건'])
+    invalid = fixture(1)
+    invalid[KEYS[1]] = json.dumps([dict(estimate_id=h[0]['estimate_id'])] * 2 +
+                                  [dict(lines[0], line_no=0)] * 2)
+    check(browser, 'invalid numbers are not duplicates', invalid, (1, 4),
+          ['품목 번호 누락 또는 오류 4건'])
     browser.close()
