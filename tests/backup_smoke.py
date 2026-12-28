@@ -55,6 +55,7 @@ def check(browser, name, data, expected, warnings=(), width=360, blocked=False):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.locator('#download').bounding_box()['height'] >= 44
     assert '자동저장 내용이 덮어' in page.inner_text('main')
+    assert '백업 전에는 견적 화면을 열거나 새로고침하지 마세요.' in page.inner_text('main')
     notice = ['백업할 견적이 없습니다. 저장소 출처를 확인하세요.'] if blocked else []
     assert page.inner_text('#issues').splitlines() == notice + list(warnings), name
     for selector, n in zip(('#headers', '#lines'), expected):
@@ -71,6 +72,12 @@ def check(browser, name, data, expected, warnings=(), width=360, blocked=False):
         print('PASS', name)
         return
     assert page.is_enabled('#download')
+    valid_count = len({row['estimate_id'] for row in json.loads(data.get(KEYS[0], '[]'))
+                       if isinstance(row, dict) and isinstance(row.get('estimate_id'), str)
+                       and row['estimate_id'].strip()}) if expected[0] is not None else 0
+    if not valid_count:
+        assert '전체 백업 불가' in page.inner_text('#status')
+        assert page.inner_text('#download') == '남은 원문만 다운로드'
     with page.expect_download(timeout=4000) as event:
         page.tap('#download')
     download = event.value
@@ -83,7 +90,11 @@ def check(browser, name, data, expected, warnings=(), width=360, blocked=False):
     assert (diag['headerCount'], diag['lineCount']) == expected
     assert diag['issues'] == list(warnings) and diag['hasContent']
     assert page.evaluate('window.fixture') == data and not page.evaluate('window.writes')
-    assert ('원본이 일치' if expected[0] else '전체 백업으로 사용하지 마세요') in page.inner_text('#status')
+    assert diag['validHeaderCount'] == valid_count
+    assert ('원본이 일치' if valid_count else '전체 백업으로 사용하지 마세요') in page.inner_text('#status')
+    if not valid_count:
+        assert '전체 백업 불가' in page.inner_text('#status')
+        assert '원본이 일치' not in page.inner_text('#status')
     if name == 'normal':
         page.screenshot(path='/tmp/tns-mobile.png', full_page=True)
         extra = []
@@ -118,6 +129,16 @@ with sync_playwright() as pw:
     check(browser, 'defaults only', empty, (0, 0), blocked=True)
     check(browser, 'missing', {KEYS[0]: '[]'}, (0, None), missing[1:], blocked=True)
     check(browser, 'draft only', fixture(0), (0, 0))
+    blank_draft = fixture(0)
+    blank_draft[KEYS[4]] = json.dumps(dict(estimate_id='E-20261229-001', work_type='어닝',
+        client_name='', work_name='', memo='', vat_on=True, statement_on=False,
+        lines=[dict(line_type='item', item_name='', quantity='', unit='', unit2='', unit_price='')],
+        saved_at='2026-12-29T00:00:00Z'))
+    check(browser, 'blank autosave is not a full backup', blank_draft, (0, 0))
+    invalid_headers = fixture(0)
+    invalid_headers[KEYS[0]] = '[null,{}]'
+    check(browser, 'invalid headers are not saved estimates', invalid_headers, (2, 0),
+          ['견적 ID 누락 또는 오류 2건'])
     for i in range(5):
         partial = fixture(1)
         del partial[KEYS[i]]
