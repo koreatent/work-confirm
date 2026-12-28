@@ -32,7 +32,8 @@ small{display:block;color:#52677e;font-size:14px}
 <main>
 <header>TNS · 한국천막앵글상사</header>
 <h1>견적 데이터 백업</h1>
-<p>견적을 작성한 기기와 브라우저에서 열어 주세요. 기존 견적 화면은 새로고침하지 않아도 됩니다.</p>
+<p>견적을 작성한 기기와 브라우저에서 이 백업 페이지를 직접 열어 주세요.</p>
+<aside role="note"><b>백업 전에는 견적 화면을 열거나 새로고침하지 마세요.</b> 이미 열린 견적 화면도 편집하거나 저장하지 말고, 백업이 끝날 때까지 그대로 두세요. 견적 화면을 열면 자동저장 내용이 바뀔 수 있습니다.</aside>
 <section>
 <div class="summary">
 <div>저장 견적<strong id="headers">—</strong></div>
@@ -123,7 +124,7 @@ function inspect(raw) {
   }
   if ((!headers && raw.tns_estimate_headers !== null) || (!lines && raw.tns_estimate_lines !== null)) issues.push('견적과 품목의 연결을 확인할 수 없습니다.');
   for (const [message,n] of counts) issues.push(message + ' ' + n + '건');
-  return {hasContent, states, issues, headerCount:headers?.length ?? null, lineCount:lines?.length ?? null};
+  return {hasContent, states, issues, headerCount:headers?.length ?? null, lineCount:lines?.length ?? null, validHeaderCount:ids.size};
 }
 
 let displayed;
@@ -155,8 +156,12 @@ function refresh() {
       el('issues').prepend('백업할 견적이 없습니다. 저장소 출처를 확인하세요.\n');
       return;
     }
-    el('download').textContent = report.headerCount
-      ? 'JSON 백업 다운로드' : '저장 견적 확인 불가 · 남은 원문만 다운로드';
+    if (report.validHeaderCount > 0) {
+      el('download').textContent = 'JSON 백업 다운로드';
+    } else {
+      el('download').textContent = '남은 원문만 다운로드';
+      el('status').textContent = '전체 백업 불가: 유효한 저장 견적이 없습니다. 임시 견적 또는 손상된 원문만 보관할 수 있습니다. 견적을 작성한 기기, 브라우저 프로필과 사이트 주소를 확인하세요.';
+    }
     el('download').disabled = false;
   } catch {
     el('status').textContent = '저장소를 읽을 수 없습니다. 브라우저의 사이트 데이터 접근 설정을 확인하세요.';
@@ -193,9 +198,9 @@ function download() {
     setTimeout(() => URL.revokeObjectURL(url),60000);
     link.click();
     link.remove();
-    const message = diagnostics.headerCount
+    const message = diagnostics.validHeaderCount > 0
       ? '다운로드 요청 전후 원본이 일치합니다. 다운로드 폴더에서 파일을 확인하세요.'
-      : '저장 견적을 확인하지 못해 남은 원문만 다운로드 요청했습니다. 전체 백업으로 사용하지 마세요.';
+      : '전체 백업 불가: 유효한 저장 견적이 없어 남은 원문만 다운로드 요청했습니다. 전체 백업으로 사용하지 마세요. 다운로드 폴더를 확인하세요.';
     status.textContent = same(raw,snapshot())
       ? message
       : '주의! 다운로드 요청 중 원본이 변경되었습니다. 저장 상태를 다시 확인하고 새로 백업하세요.';
