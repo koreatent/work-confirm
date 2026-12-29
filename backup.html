@@ -71,7 +71,7 @@ function inspect(raw) {
   const [headers, lines] = fields.map(([key,label]) => {
     const value = raw[key];
     let state, data;
-    if (value === null) state = '키 누락';
+    if (value === null) state = key === 'tns_autosave' ? '임시 견적 없음(정상)' : '키 누락';
     else if (value === '') state = '빈 문자열 · JSON 오류';
     else {
       try {
@@ -85,7 +85,7 @@ function inspect(raw) {
       } catch { state = 'JSON 오류'; }
     }
     states.push(state);
-    if (value === null) issues.push(label + ' · 키 누락');
+    if (value === null && key !== 'tns_autosave') issues.push(label + ' · 키 누락');
     // Preserve malformed nonempty input even when no valid estimate can be counted.
     if (key === 'tns_autosave' || key === 'tns_estimate_headers' || key === 'tns_estimate_lines') {
       if (data) hasContent ||= data.length > 0;
@@ -124,7 +124,8 @@ function inspect(raw) {
   }
   if ((!headers && raw.tns_estimate_headers !== null) || (!lines && raw.tns_estimate_lines !== null)) issues.push('견적과 품목의 연결을 확인할 수 없습니다.');
   for (const [message,n] of counts) issues.push(message + ' ' + n + '건');
-  return {hasContent, states, issues, headerCount:headers?.length ?? null, lineCount:lines?.length ?? null, validHeaderCount:ids.size};
+  const incomplete = ids.size > 0 && (!lines || counts.size > 0);
+  return {hasContent, incomplete, states, issues, headerCount:headers?.length ?? null, lineCount:lines?.length ?? null, validHeaderCount:ids.size};
 }
 
 let displayed;
@@ -156,7 +157,10 @@ function refresh() {
       el('issues').prepend('백업할 견적이 없습니다. 저장소 출처를 확인하세요.\n');
       return;
     }
-    if (report.validHeaderCount > 0) {
+    if (report.incomplete) {
+      el('download').textContent = '불완전한 백업 · 원문 다운로드';
+      el('status').textContent = '불완전한 백업입니다. 견적 또는 상세 품목에 누락이나 오류가 있습니다. 남은 원문은 그대로 보관할 수 있습니다.';
+    } else if (report.validHeaderCount > 0) {
       el('download').textContent = 'JSON 백업 다운로드';
     } else {
       el('download').textContent = '남은 원문만 다운로드';
@@ -198,7 +202,9 @@ function download() {
     setTimeout(() => URL.revokeObjectURL(url),60000);
     link.click();
     link.remove();
-    const message = diagnostics.validHeaderCount > 0
+    const message = diagnostics.incomplete
+      ? '불완전한 백업입니다. 원문 다운로드를 요청했습니다. 전체 백업으로 사용하지 마세요.'
+      : diagnostics.validHeaderCount > 0
       ? '다운로드 요청 전후 원본이 일치합니다. 다운로드 폴더에서 파일을 확인하세요.'
       : '전체 백업 불가: 유효한 저장 견적이 없어 남은 원문만 다운로드 요청했습니다. 전체 백업으로 사용하지 마세요. 다운로드 폴더를 확인하세요.';
     status.textContent = same(raw,snapshot())
