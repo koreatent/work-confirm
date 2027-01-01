@@ -1,0 +1,151 @@
+@font-face {
+  font-family: "TNS Korean";
+  src: url("./tns-korean.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.estimate-search {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+.estimate-search label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 4px;
+  font-size: 13px;
+}
+.estimate-search input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--estimate-radius-control, 13px);
+  padding: 8px;
+  color: #0f172a;
+  background: #fff;
+}
+.estimate-search input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: start;
+}
+.estimate-search input[type="date"]::-webkit-datetime-edit {
+  min-width: 0;
+  padding-inline: 0;
+}
+.estimate-doc-button {
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-radius: var(--estimate-radius-control, 13px);
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.estimate-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 20px), 820px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0;
+  background: #fff;
+  color: #0f172a;
+}
+.estimate-dialog::backdrop { background: #0f172a99; }
+.estimate-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 12px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.estimate-dialog header h2 { margin: 0; font-size: 16px; font-weight: 750; }
+.estimate-dialog .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.estimate-dialog [hidden] { display: none; }
+#detail-content, #pdf-status { padding: 12px; }
+#detail-content dl { margin: 0 0 12px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; }
+#detail-content dt { font-weight: 700; }
+#detail-content dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+#detail-content .detail-table { overflow-x: auto; }
+#detail-content table { width: 100%; border-collapse: collapse; text-align: left; }
+#detail-content th, #detail-content td { padding: 7px; border-bottom: 1px solid #e2e8f0; }
+#detail-content th { background: #f1f5f9; }
+#detail-content td:first-child { min-width: 100px; overflow-wrap: anywhere; }
+#pdf-pages { display: grid; gap: 10px; padding: 0 10px 10px; background: #e2e8f0; }
+#pdf-pages img { display: block; width: 100%; height: auto; }
+.tns-pdf-stage { position: absolute; left: -12000px; top: 0; }
+.tns-pdf-sheet {
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm 10mm 14mm;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color: #1e293b;
+}
+.tns-pdf-content { display: flow-root; overflow-wrap: anywhere; }
+.tns-pdf-content, .tns-pdf-content * {
+  font-family: "TNS Korean", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif !important;
+}
+
+.estimate-date-field {
+  display: block;
+  min-width: 0;
+  position: relative;
+}
+.estimate-date-display {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 9px 29px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.estimate-date-field:not(:focus-within) input::-webkit-datetime-edit,
+.estimate-date-field:not(:focus-within) input::-webkit-date-and-time-value {
+  opacity: 0;
+}
+.estimate-date-field:focus-within .estimate-date-display { display: none; }
+#estimate-workspace .estimate-date-field:not(:focus-within) input { color: transparent; }
+.detail-menu { position: relative; }
+.detail-menu summary {
+  display: list-item;
+  align-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+#detail-dialog .dialog-actions :is(button, summary) { min-height: 44px; }
+.detail-menu-actions {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 2;
+  min-width: max-content;
+  padding: 5px;
+  border: 1px solid var(--estimate-line, #e0e5eb);
+  border-radius: var(--estimate-radius-control, 13px);
+  background: #fff;
+  box-shadow: 0 8px 23px rgb(19 39 65 / 12%);
+}
+.detail-menu-actions button { padding-inline: 12px; }
+.detail-menu-actions button:disabled { opacity: .6; }

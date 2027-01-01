@@ -7,110 +7,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
   <!-- html2canvas CDN — 이미지 저장 전용 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="assets/vendor/html2canvas.min.js"></script>
   <style>
     * { font-family: 'Noto Sans KR', sans-serif; }
     body {
-      background-color: #f1f5f9;
+      background-color: #f2f4f6;
       color: #0f172a;
       min-height: 100vh;
     }
-    /* ── 공통 input/select ── */
-    input, select {
-      color: #0f172a !important;
-      background: #f8fafc !important;
-      border-color: #1e3a8a !important;
-      border-width: 1px !important;
-    }
-    input::placeholder { color: #64748b !important; opacity: 1; }
-    input:focus, select:focus {
-      border-color: #0f172a !important;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(15,23,42,0.12);
-      background: #ffffff !important;
-    }
-    select option { background: #ffffff; color: #0f172a; }
-
-    /* ── 헤더 ── */
-    header {
-      background: #ffffff;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .tab-bar {
-      background: #ffffff;
-    }
-    .tab-btn { background: #94a3b8; color: #ffffff; border-color: #475569 !important; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
-    .tab-btn.active { background: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; }
-
-    /* ── 카드 ── */
-    .card {
-      background: #ffffff;
-      border: 1px solid #1e3a8a;
-      border-radius: 12px;
-    }
-    .item-card {
-      background: #ffffff;
-      border: 1px solid #1e3a8a;
-      border-radius: 12px;
-      border-left: 4px solid #0f172a;
-      margin-bottom: 10px;
-      transition: all 0.2s ease;
-    }
-    .item-label {
-      background: #eff6ff;
-      color: #0f172a;
-      border: 1px solid #1e3a8a;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    /* ── 하단 푸터 ── */
-    .sticky-footer {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(10px);
-      border-top: 2px solid #1e3a8a;
-      z-index: 50;
-      padding: 8px 10px calc(6px + env(safe-area-inset-bottom)) 10px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    body.keyboard-open .sticky-footer {
-      transform: translateY(120%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
     /* ── 버튼 ── */
-    .btn-save {
-      background: #0f172a;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    }
-    .btn-save:active { background: #1e293b; }
     .btn-pdf {
       background: #ea580c;
       color: #ffffff;
       text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
     .btn-pdf:active { background: #c2410c; }
-
-    .btn-labor {
-      background: #1e40af;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    }
-    .btn-labor:active { background: #1e3a8a; }
-    .labor-card {
-      background: #eff6ff;
-      border: 1px solid #1e40af;
-      border-radius: 12px;
-      border-left: 4px solid #1e40af;
-      margin-bottom: 10px;
-      transition: all 0.2s ease;
-    }
 
     /* ── 순서 변경 ── */
     .sort-handle {
@@ -141,23 +52,10 @@
     .card-dragover {
       border-top: 3px solid #0f172a !important;
     }
-    .labor-label {
-      background: #1e40af;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
     .btn-template {
       background: #ffffff;
       color: #0f172a;
       border: 1px solid #1e3a8a;
-    }
-    .btn-add {
-      background: #1eaf7e;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     /* ── VAT 토글 ── */
@@ -166,44 +64,6 @@
 
     /* ── 합계 ── */
     #total-price { color: #0f172a; }
-
-    /* ── 기록 탭 ── */
-    .record-card {
-      background: #ffffff;
-      border: 1px solid #1e3a8a;
-      border-radius: 12px;
-      border-left: 4px solid #0f172a;
-    }
-    .btn-load {
-      background: #eff6ff;
-      color: #0f172a;
-      border: 1px solid #1e3a8a;
-    }
-    .btn-delete {
-      background: #fff1f2;
-      color: #e11d48;
-      border: 1px solid #fecdd3;
-    }
-    .btn-confirm {
-      background: #15803d;
-      color: #ffffff;
-    }
-    .btn-confirm:active { background: #166534; }
-    .status-badge {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .status-draft    { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-    .status-approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    #records-count {
-      background: #0f172a;
-      color: #ffffff;
-    }
 
     /* ── 모달 ── */
     #modal-overlay {
@@ -228,8 +88,40 @@
     }
     #modal-ok:active { background: #1e293b; }
   </style>
+<link rel="stylesheet" href="assets/estimate-documents.css">
+<link rel="stylesheet" href="assets/estimate-login.css">
+<link rel="stylesheet" href="assets/estimate-editor.css">
+<script src="estimate-pdf.js" defer></script>
 </head>
-<body class="pb-32">
+<body>
+<div id="cloud-controls" data-state="loading">
+  <main id="cloud-entry" class="cloud-entry">
+    <section class="cloud-login-card" aria-labelledby="cloud-title">
+      <span class="cloud-doc-mark" aria-hidden="true"><span class="cloud-doc-sheet"></span></span>
+      <h1 id="cloud-title">한국천막</h1>
+      <p class="cloud-subtitle">견적서 관리 시스템</p>
+      <p id="cloud-login-status" class="cloud-login-notice" role="status">로그인을 준비하고 있습니다.</p>
+      <button id="cloud-login" class="cloud-google-button" type="button" hidden>
+        <img src="assets/google-signin.svg" width="20" height="20" alt="">
+        <span>Google 계정으로 로그인</span>
+      </button>
+      <section id="cloud-pending" class="cloud-pending" aria-labelledby="cloud-pending-title" hidden>
+        <h2 id="cloud-pending-title">계정 승인 대기</h2>
+        <p>관리자에게 아래 사용자 ID를 전달해 주세요. 승인 후 다시 로그인하면 이용할 수 있습니다.</p>
+        <label for="cloud-uid">사용자 ID (UID)</label>
+        <div class="cloud-uid-row">
+          <input id="cloud-uid" type="text" readonly autocomplete="off" spellcheck="false">
+          <button id="cloud-copy-uid" type="button">UID 복사</button>
+        </div>
+        <p id="cloud-copy-status" role="status"></p>
+      </section>
+      <button id="cloud-account-change" class="cloud-account-change" type="button" hidden>다른 계정으로 로그인</button>
+      <p class="cloud-access-note">승인된 사용자만 이용할 수 있습니다.</p>
+    </section>
+    <footer class="cloud-login-footer">© 2026 한국천막 · TEAM TETRAPOD</footer>
+  </main>
+</div>
+<div id="estimate-workspace" hidden inert>
 
 <div id="modal-overlay">
   <div id="modal-box">
@@ -239,24 +131,36 @@
 </div>
 
 <!-- 헤더 -->
-<header class="p-4 sticky top-0 z-50" style="padding-top: calc(10px + env(safe-area-inset-top));">
-  <div class="flex justify-between items-center mb-3">
+<header class="estimate-header p-4 sticky top-0 z-50" style="padding-top: calc(10px + env(safe-area-inset-top));">
+  <div class="estimate-heading">
     <div>
       <p class="text-[10px] font-bold" style="color:#94a3b8;">한국천막앵글상사</p>
       <h1 class="font-black text-lg tracking-tight" style="color:#0f172a;">TNS 견적 <span class="text-xs font-normal" style="color:#94a3b8;">v2.2</span></h1>
       <p class="text-[10px] font-bold" style="color:#0f172a;" id="estimate-no">번호 생성 중...</p>
     </div>
-    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold" style="background:#0f172a;color:#ffffff;">LIVE</span>
+    <div id="cloud-toolbar" class="cloud-utilities" hidden>
+      <span id="cloud-status" class="cloud-sync-status" role="status"></span>
+      <details id="cloud-menu" class="cloud-menu">
+        <summary class="cloud-menu-toggle" aria-label="계정 및 백업 메뉴"><span aria-hidden="true">⋯</span></summary>
+        <div class="cloud-menu-actions">
+          <button id="cloud-import-button" type="button" disabled>견적 백업 가져오기</button>
+          <button id="cloud-logout" type="button">로그아웃</button>
+        </div>
+      </details>
+      <input id="cloud-import" type="file" accept=".json,application/json" hidden>
+    </div>
   </div>
-  <div class="tab-bar flex space-x-2 -mx-4 px-4 pb-3 pt-1">
-    <button class="tab-btn active flex-1 py-2 rounded-lg text-sm font-black border" onclick="switchTab('form')">✏️ 견적 작성</button>
-    <button class="tab-btn flex-1 py-2 rounded-lg text-sm font-black border" onclick="switchTab('records')">📋 저장 기록</button>
-  </div>
+  <nav class="tab-bar" aria-label="견적 작업 화면">
+    <button type="button" class="tab-btn active" aria-controls="tab-form" aria-pressed="true" onclick="switchTab('form')">견적 작성</button>
+    <button type="button" class="tab-btn" aria-controls="tab-records" aria-pressed="false" onclick="switchTab('records')">저장 기록</button>
+  </nav>
+  <p id="cloud-action-status" class="cloud-feedback cloud-feedback-error" role="status"></p>
+  <p id="cloud-import-status" class="cloud-feedback" role="status"></p>
 </header>
 
 <!-- 작성 탭 -->
 <div id="tab-form">
-  <main class="p-3 space-y-3 pb-28">
+  <main class="estimate-editor p-3 space-y-3">
 
     <!-- 기본 정보 -->
     <div class="card p-4 space-y-3">
@@ -272,21 +176,8 @@
       </div>
     </div>
 
-    <!-- 품목 -->
-    <div id="item-container" class="space-y-2"></div>
-
-    <div class="text-[11px] text-slate-500 font-bold px-1">품목은 하단 바의 <span class="text-slate-900">+ 품목 추가</span> 버튼으로 추가</div>
-
-    <div class="card p-4 space-y-2">
-      <label for="estimate-memo" class="block text-[10px] font-black text-slate-500">메모</label>
-      <textarea id="estimate-memo" rows="4" placeholder="현장 특이사항, 고객 요청사항, 견적 조건 등을 입력하세요." class="w-full border rounded-lg p-3 font-bold text-sm resize-y leading-5"></textarea>
-    </div>
-  </main>
-
-  <!-- 하단 푸터 -->
-  <footer class="sticky-footer">
-    <div class="flex justify-between items-center px-1 mb-2">
-      <div class="flex items-center gap-3">
+    <div class="card p-3">
+      <div class="estimate-settings" role="group" aria-label="견적 설정">
         <label class="inline-flex items-center cursor-pointer">
           <input id="vat-toggle" type="checkbox" class="sr-only peer" checked onchange="calculate()">
           <div class="vat-track w-9 h-5 rounded-full peer peer-checked:bg-slate-900 relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
@@ -298,26 +189,62 @@
           <span class="ml-2 text-xs font-black text-slate-700">명세서</span>
         </label>
       </div>
-      <div class="text-right">
-        <span class="text-[10px] text-slate-500 font-bold block">최종합계</span>
-        <span class="text-xl font-black leading-none" id="total-price">0원</span>
-      </div>
     </div>
-    <div class="grid grid-cols-2 gap-2">
-      <button onclick="addItem()" class="btn-add py-3 rounded-xl font-black text-[13px] shadow-md">+ 품목 추가</button>
-      <button onclick="addLaborItem()" class="btn-labor py-3 rounded-xl font-black text-[13px] shadow-md">+ 인건비 추가</button>
-      <button onclick="saveEstimate('draft')" class="btn-save py-3 rounded-xl font-black text-[13px] shadow-md">저장</button>
-      <button onclick="sendEstimate()" class="btn-pdf py-3 rounded-xl font-black text-[13px] shadow-md">견적서 이미지 저장</button>
+
+    <div id="item-container" class="space-y-2"></div>
+    <div class="estimate-item-actions" role="group" aria-label="견적 품목 추가">
+      <button type="button" onclick="addItem()" class="btn-add">+ 품목 추가</button>
+      <button type="button" onclick="addLaborItem()" class="btn-labor">+ 인건비 추가</button>
+    </div>
+
+    <div class="card p-4 space-y-2">
+      <label for="estimate-memo" class="block text-[10px] font-black text-slate-500">메모</label>
+      <textarea id="estimate-memo" rows="4" placeholder="특이사항이나 견적 조건" class="w-full border rounded-lg p-3 font-bold text-sm resize-y leading-5"></textarea>
+    </div>
+
+    <details class="estimate-output card px-3">
+      <summary>출력 메뉴</summary>
+      <div class="estimate-output-actions pb-3">
+        <button type="button" onclick="previewCurrentEstimate()" id="current-pdf-button" class="estimate-doc-button">저장 후 PDF 미리보기</button>
+        <button type="button" onclick="sendEstimate()" class="estimate-doc-button">견적서 이미지 저장</button>
+      </div>
+    </details>
+  </main>
+
+  <footer class="estimate-save-bar" aria-label="견적 합계 및 저장">
+    <div class="estimate-save-inner">
+      <div class="estimate-save-total">
+        <span>최종 합계</span>
+        <strong id="total-price">0원</strong>
+      </div>
+      <button type="button" onclick="saveEstimate('draft')" class="btn-save">저장</button>
     </div>
   </footer>
 </div>
 
 <!-- 기록 탭 -->
-<div id="tab-records" class="hidden p-4 pb-10">
+<div id="tab-records" class="p-4 pb-10" hidden>
   <div class="flex justify-between items-center mb-4">
     <h2 class="font-black text-base" style="color:#0f172a;">저장된 견적서</h2>
-    <span class="records-count text-xs font-black px-3 py-1 rounded-full" id="records-count">0건</span>
+    <span class="records-count" id="records-count">0건</span>
   </div>
+  <div class="estimate-search" role="search" aria-label="저장 견적 검색" oninput="renderRecords()">
+    <label>거래처명 <input id="search-customer" type="search"></label>
+    <label>견적번호 <input id="search-number" type="search"></label>
+    <label for="search-from">작성 시작일
+      <span class="estimate-date-field">
+        <input id="search-from" type="date">
+        <span class="estimate-date-display" aria-hidden="true">YYYY.MM.DD</span>
+      </span>
+    </label>
+    <label for="search-to">작성 종료일
+      <span class="estimate-date-field">
+        <input id="search-to" type="date">
+        <span class="estimate-date-display" aria-hidden="true">YYYY.MM.DD</span>
+      </span>
+    </label>
+  </div>
+  <p id="estimate-search-status" role="status"></p>
   <div id="records-list" class="space-y-3"></div>
 
   <!-- ── 이미지 테스트 패널 ── -->
@@ -339,6 +266,35 @@
     </div>
   </div>
 </div>
+
+</div>
+<dialog id="detail-dialog" class="estimate-dialog" aria-labelledby="detail-title">
+  <header>
+    <h2 id="detail-title">저장 견적 상세</h2>
+    <div class="dialog-actions">
+      <button type="button" id="detail-pdf-button" class="estimate-doc-button">PDF 미리보기</button>
+      <details id="detail-menu" class="detail-menu">
+        <summary class="estimate-doc-button">상세 메뉴</summary>
+        <div class="detail-menu-actions">
+          <button type="button" id="detail-delete-button" class="record-action btn-delete">견적 삭제</button>
+        </div>
+      </details>
+      <form method="dialog"><button class="estimate-doc-button">닫기</button></form>
+    </div>
+  </header>
+  <div id="detail-content"></div>
+</dialog>
+<dialog id="pdf-dialog" class="estimate-dialog" aria-labelledby="pdf-title">
+  <header>
+    <h2 id="pdf-title">PDF 미리보기</h2>
+    <div class="dialog-actions">
+      <a id="pdf-download" class="estimate-doc-button" hidden>PDF 다운로드</a>
+      <form method="dialog"><button class="estimate-doc-button">닫기</button></form>
+    </div>
+  </header>
+  <p id="pdf-status" role="status"></p>
+  <div id="pdf-pages"></div>
+</dialog>
 
 <script>
   const fmt = (n) => new Intl.NumberFormat('ko-KR').format(Number(n)||0);
@@ -365,55 +321,46 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   // 구조: estimate_header + estimate_line 분리
   // 차기: Railway + PostgreSQL 이식 예정
   // ══════════════════════════════════════════
+  let cloudSession = null;
+  let cloudRecords = new Map();
+  let currentId = null;
+  let currentRevision = null;
+
   const TNS_Storage = {
-    HEADER_KEY: 'tns_estimate_headers',
-    LINE_KEY:   'tns_estimate_lines',
-
-    getAllHeaders() {
-      return JSON.parse(localStorage.getItem(this.HEADER_KEY) || '[]');
-    },
-
-    getLines(estimateId) {
-      const all = JSON.parse(localStorage.getItem(this.LINE_KEY) || '[]');
-      return all.filter(l => l.estimate_id === estimateId);
-    },
-
-    save(header, lines) {
-      const headers = this.getAllHeaders();
-      const hi = headers.findIndex(h => h.estimate_id === header.estimate_id);
-      if (hi >= 0) headers[hi] = header; else headers.unshift(header);
-      localStorage.setItem(this.HEADER_KEY, JSON.stringify(headers));
-
-      const allLines = JSON.parse(localStorage.getItem(this.LINE_KEY) || '[]');
-      const kept = allLines.filter(l => l.estimate_id !== header.estimate_id);
-      localStorage.setItem(this.LINE_KEY, JSON.stringify(kept.concat(lines)));
-      return { success: true, estimate_id: header.estimate_id };
-    },
-
-    load(estimateId) {
-      const header = this.getAllHeaders().find(h => h.estimate_id === estimateId);
-      if (!header) return null;
-      return { header, lines: this.getLines(estimateId) };
-    },
-
-    delete(estimateId) {
-      localStorage.setItem(this.HEADER_KEY, JSON.stringify(this.getAllHeaders().filter(h => h.estimate_id !== estimateId)));
-      localStorage.setItem(this.LINE_KEY, JSON.stringify(JSON.parse(localStorage.getItem(this.LINE_KEY) || '[]').filter(l => l.estimate_id !== estimateId)));
-      return { success: true };
-    },
-
-    list() {
-      return this.getAllHeaders().map(h => ({
-        estimate_id:     h.estimate_id,
-        estimate_date:   h.estimate_date,
-        customer_name:   h.customer_name,
-        project_name:    h.project_name,
-        site_name:       h.site_name,
-        estimate_status: h.estimate_status,
-        total_amount:    h.total_amount
-      }));
-    }
+    getAllHeaders: () => Array.from(cloudRecords.values(), record => record.header),
+    load: id => structuredClone(cloudRecords.get(id)),
+    list: () => Array.from(cloudRecords.values(), record => ({...record.header, recordId: record.id}))
+      .sort((a,b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))),
   };
+
+  function setCloudEstimateSession(session) {
+    cloudSession = session;
+    cloudRecords = new Map();
+    document.getElementById('restore-banner')?.remove();
+    document.body.style.paddingTop = '';
+    document.getElementById('records-list').replaceChildren();
+    closeModal();
+    document.getElementById('detail-dialog').close();
+    document.getElementById('pdf-dialog').close();
+    document.getElementById('detail-content').replaceChildren();
+    document.getElementById('detail-pdf-button').onclick = null;
+    document.getElementById('detail-delete-button').onclick = null;
+    document.getElementById('detail-menu').open = false;
+    if (typeof EstimatePdf !== 'undefined') EstimatePdf.clear();
+    for (const input of document.querySelectorAll('.estimate-search input')) input.value = '';
+    const workspace = document.getElementById('estimate-workspace');
+    workspace.hidden = !session;
+    workspace.inert = !session;
+    resetToNewEstimate();
+    switchTab('form', true);
+    if (session) showRestoreBanner();
+  }
+
+  function setCloudEstimateRecords(records) {
+    cloudRecords = new Map(records.map(record => [record.id, record]));
+    renderRecords();
+  }
+
   // ══════════════════════════════════════════
 
   // ══════════════════════════════════════════
@@ -554,7 +501,10 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     const now = new Date();
     const d = now.getFullYear().toString() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
     const rs = TNS_Storage.getAllHeaders();
-    return `E-${d}-${String(rs.filter(r => r.estimate_id.includes(d)).length + 1).padStart(3,'0')}`;
+    const prefix = `E-${d}-`;
+    const used = rs.filter(r => r.estimate_id.startsWith(prefix))
+      .reduce((last, r) => Math.max(last, Number(r.estimate_id.slice(prefix.length)) || 0), 0);
+    return prefix + String(used + 1).padStart(3, '0');
   }
 
   // ── 마스터 데이터 초기화 ──
@@ -568,6 +518,8 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   // ── 락 적용/해제 ──
   function applyLock(lock) {
     isLocked = lock;
+    document.getElementById('current-pdf-button').textContent =
+      lock ? 'PDF 미리보기' : '저장 후 PDF 미리보기';
     // 모든 입력 필드
     document.querySelectorAll('#tab-form input, #tab-form select').forEach(el => {
       el.disabled = lock;
@@ -592,6 +544,8 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   function resetToNewEstimate() {
     // ① 메모리 데이터 초기화
     currentNo = getEstimateNo();
+    currentId = cloudSession?.store.newId() ?? null;
+    currentRevision = null;
     isLocked  = false;
 
     // ② 화면 완전 리셋
@@ -618,10 +572,12 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
 
   // ── 탭 전환 ──
   function switchTab(tab, fromLoad) {
-    document.getElementById('tab-form').classList.toggle('hidden', tab !== 'form');
-    document.getElementById('tab-records').classList.toggle('hidden', tab !== 'records');
-    document.querySelectorAll('.tab-btn').forEach((b,i) => {
-      b.classList.toggle('active', (i===0 && tab==='form') || (i===1 && tab==='records'));
+    document.getElementById('tab-form').hidden = tab !== 'form';
+    document.getElementById('tab-records').hidden = tab !== 'records';
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      const active = button.getAttribute('aria-controls') === 'tab-' + tab;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
     // fromLoad=true(불러오기 경유)일 때만 초기화 스킵
     // draft·저장·확정 상태 무관 — 직접 탭 클릭은 항상 새 견적 시작
@@ -635,7 +591,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   // 호출 경로: 배너 [새 견적 시작] / ✏️ 탭 직접 클릭 / doNewEstimate()
   // 상태 체크 없음 — 항상 autosave 삭제 + 화면 초기화
   function startNewEstimate() {
-    try { localStorage.removeItem(AUTO_SAVE_KEY); } catch(e) {}
+    try { localStorage.removeItem(autoSaveKey()); } catch(e) {}
     resetToNewEstimate();
   }
 
@@ -661,8 +617,14 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
         <input type="text" placeholder="단위 (m/개/식...)" class="unit2 border rounded-lg p-2 text-xs">
       </div>
       <div class="grid grid-cols-2 gap-2 mb-2">
-        <input type="text" placeholder="수량" value="1" inputmode="decimal" class="qty border rounded-lg p-2 text-right text-sm">
-        <input type="text" placeholder="단가" inputmode="numeric" class="price border rounded-lg p-2 text-right text-sm font-bold">
+        <label class="estimate-item-field">
+          <span>수량</span>
+          <input type="text" value="1" inputmode="decimal" class="qty border rounded-lg p-2 text-right text-sm">
+        </label>
+        <label class="estimate-item-field">
+          <span>단가 (원)</span>
+          <input type="text" inputmode="numeric" class="price border rounded-lg p-2 text-right text-sm font-bold">
+        </label>
       </div>
       <div class="flex justify-end items-center gap-1 pt-1 border-t border-slate-200">
         <span class="text-xs text-slate-400 font-bold">합계</span>
@@ -726,21 +688,21 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
           <button onclick="this.closest('.labor-card').remove(); updateLabels(); calculate();" class="text-slate-400 text-sm font-bold hover:text-red-400 ml-1">✕</button>
         </div>
       </div>
-      <select class="labor-type w-full border rounded-lg p-2 mb-2 font-bold text-sm" style="border-color:#1e40af!important;">
+      <select class="labor-type w-full border rounded-lg p-2 mb-2 font-bold text-sm">
         ${LABOR_TYPES.map(t => `<option>${t}</option>`).join('')}
       </select>
       <div class="grid grid-cols-3 gap-2">
         <div class="flex flex-col">
           <span class="text-[9px] font-black text-blue-700 mb-1 text-center">인원(인)</span>
-          <input type="text" value="1" inputmode="numeric" class="labor-people border rounded-lg p-2 text-right text-xs" style="border-color:#1e40af!important;">
+          <input type="text" value="1" inputmode="numeric" class="labor-people border rounded-lg p-2 text-right text-xs">
         </div>
         <div class="flex flex-col">
           <span class="text-[9px] font-black text-blue-700 mb-1 text-center">일수(일)</span>
-          <input type="text" value="1" inputmode="numeric" class="labor-days border rounded-lg p-2 text-right text-xs" style="border-color:#1e40af!important;">
+          <input type="text" value="1" inputmode="numeric" class="labor-days border rounded-lg p-2 text-right text-xs">
         </div>
         <div class="flex flex-col">
           <span class="text-[9px] font-black text-blue-700 mb-1 text-center">일당(원)</span>
-          <input type="text" inputmode="numeric" placeholder="0" class="labor-wage border rounded-lg p-2 text-right text-xs font-bold" style="border-color:#1e40af!important;">
+          <input type="text" inputmode="numeric" placeholder="0" class="labor-wage border rounded-lg p-2 text-right text-xs font-bold">
         </div>
       </div>
       <div class="mt-2 text-right text-xs font-black text-blue-800 labor-subtotal"></div>
@@ -907,9 +869,10 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   })();
 
   // ── 자동저장 (30초) ──
-  const AUTO_SAVE_KEY = 'tns_autosave';
+  const autoSaveKey = () => 'tns_cloud_autosave_' + cloudSession.uid;
 
   function autoSave() {
+    if (!cloudSession) return;
     if (isLocked) return;
     const lines = Array.from(document.querySelectorAll('#item-container > .item-card, #item-container > .labor-card')).map(c => {
       if (c.classList.contains('item-card')) {
@@ -933,6 +896,8 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     });
     const snap = {
       estimate_id:   currentNo,
+      record_id:     currentId,
+      revision:      currentRevision,
       work_type:     document.getElementById('work-type').value,
       client_name:   document.getElementById('client-name').value,
       work_name:     document.getElementById('work-name').value,
@@ -942,12 +907,12 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
       lines,
       saved_at:      new Date().toISOString()
     };
-    try { localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify(snap)); } catch(e) {}
+    try { localStorage.setItem(autoSaveKey(), JSON.stringify(snap)); } catch(e) {}
   }
 
   function restoreAutoSave() {
     try {
-      const raw = localStorage.getItem(AUTO_SAVE_KEY);
+      const raw = localStorage.getItem(autoSaveKey());
       if (!raw) return;
       const snap = JSON.parse(raw);
       if (!snap || !snap.lines || snap.lines.length === 0) return;
@@ -978,6 +943,10 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
       });
       if (snap.estimate_id) {
         currentNo = snap.estimate_id;
+        if (typeof snap.record_id === 'string' && /^[a-zA-Z0-9-]{1,64}$/.test(snap.record_id)) {
+          currentId = snap.record_id;
+          currentRevision = snap.revision ?? null;
+        }
         document.getElementById('estimate-no').innerText = currentNo;
       }
       updateLabels(); calculate();
@@ -986,7 +955,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   }
 
   function clearAutoSave() {
-    try { localStorage.removeItem(AUTO_SAVE_KEY); } catch(e) {}
+    try { localStorage.removeItem(autoSaveKey()); } catch(e) {}
   }
 
   // 자동저장 타이머 시작
@@ -1046,15 +1015,30 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
 
 
   function ensureVisible(el) {
-    setTimeout(() => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120);
+    const control = document.activeElement;
+    setTimeout(() => {
+      if (control !== document.activeElement || !el.contains(control)) return;
+      if (document.body.classList.contains('keyboard-open') && window.visualViewport) {
+        const {offsetTop, height} = window.visualViewport;
+        const rect = control.getBoundingClientRect();
+        // Leave room for the sticky app header and the keyboard edge.
+        if (rect.top < offsetTop + Math.min(92, height / 3) || rect.bottom > offsetTop + height - 12) {
+          window.scrollBy({top: rect.top + rect.height / 2 - offsetTop - height / 2, behavior: 'instant'});
+        }
+      } else {
+        control.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+      }
+    }, 120);
   }
   // ── 저장 ──
-  function saveEstimate(status) {
+  async function saveEstimate(status) {
+    if (!cloudSession || isLocked) return;
     status = status || 'draft';
     const now = new Date().toISOString();
+    const existing = currentRevision === null ? null : TNS_Storage.load(currentId)?.header;
     const header = {
       estimate_id:     currentNo,
-      estimate_date:   now.slice(0, 10),
+      estimate_date:   existing?.estimate_date || now.slice(0, 10),
       customer_name:   document.getElementById('client-name').value || '미정',
       site_name:       document.getElementById('work-name').value || '',
       project_name:    document.getElementById('work-type').value || '',
@@ -1062,7 +1046,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
       total_amount:    document.getElementById('total-price').innerText,
       vat_on:          document.getElementById('vat-toggle').checked,
       memo:            document.getElementById('estimate-memo').value || '',
-      created_at:      now
+      created_at:      existing?.created_at || now
     };
     let lineNo = 1;
     // DOM 추가 순서 그대로 저장 — 자재/인건비 섞여도 순서 보존
@@ -1098,47 +1082,96 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
         };
       }
     });
-    const result = TNS_Storage.save(header, allSaveLines);
-    if (result.success) {
+    autoSave();
+    const selection = cloudSession;
+    const workspace = document.getElementById('estimate-workspace');
+    workspace.inert = true;
+    try {
+      const saved = await selection.store.save({id: currentId, revision: currentRevision, header, lines: allSaveLines});
+      if (selection !== cloudSession) return;
+      currentNo = saved.number;
+      currentRevision = saved.revision;
+      document.getElementById('estimate-no').innerText = currentNo;
       clearAutoSave();
-      showToast(status === 'approved' ? '✅ 견적 확정 완료!' : '💾 저장 완료!');
+      if (status === 'approved') applyLock(true);
+      showToast('서버 저장 완료');
+      return {
+        header: {...header, estimate_id: saved.number},
+        lines: allSaveLines.map(line => ({...line, estimate_id: saved.number})),
+      };
+    } catch (error) {
+      if (selection === cloudSession) showCloudSaveError(error);
+    } finally {
+      if (selection === cloudSession) workspace.inert = false;
     }
-    else showToast('❌ 저장 실패');
+  }
+
+  function showCloudSaveError(error) {
+    const message = error.code ? 'Firebase 서버에 저장하지 못했습니다. 연결과 권한을 확인해 주세요.' : error.message;
+    showToast(message);
   }
 
   // ── 기록 렌더링 ──
+  function formatRecordDate(value) {
+    const date = String(value ?? '').match(/^(\d{4})[-.](\d{2})[-.](\d{2})(?:$|T)/);
+    return date ? date.slice(1).join('.') : '';
+  }
+
   function renderRecords() {
-    const rs = TNS_Storage.list();
-    document.getElementById('records-count').innerText = rs.length + '건';
-    const list = document.getElementById('records-list');
-    if(!rs.length) {
-      list.innerHTML = '<div class="text-center text-slate-400 py-10 text-sm font-bold">저장된 견적서가 없습니다</div>';
-      return;
+    const all = TNS_Storage.list();
+    const fold = value => String(value ?? '').normalize('NFKC').trim().toLocaleLowerCase('ko-KR');
+    const customer = fold(document.getElementById('search-customer').value);
+    const number = fold(document.getElementById('search-number').value);
+    const from = document.getElementById('search-from').value;
+    const to = document.getElementById('search-to').value;
+    for (const field of document.querySelectorAll('.estimate-date-field')) {
+      const value = field.querySelector('input').value;
+      field.querySelector('.estimate-date-display').textContent = formatRecordDate(value) || 'YYYY.MM.DD';
     }
+    const filtered = Boolean(customer || number || from || to);
+    const invalidDates = Boolean(from && to && from > to);
+    const rs = invalidDates ? [] : all.filter(record => {
+      const date = record.estimate_date || String(record.created_at || '').slice(0, 10);
+      return fold(record.customer_name).includes(customer) && fold(record.estimate_id).includes(number)
+        && (!from || (date && date >= from)) && (!to || (date && date <= to));
+    });
+    document.getElementById('records-count').innerText = (filtered ? rs.length + ' / ' + all.length : all.length) + '건';
+    const status = document.getElementById('estimate-search-status');
+    status.textContent = invalidDates ? '작성 종료일은 시작일 이후여야 합니다.'
+      : !rs.length ? (filtered ? '검색 조건에 맞는 견적이 없습니다.' : '저장된 견적서가 없습니다.') : '';
+    const list = document.getElementById('records-list');
     list.innerHTML = rs.map(r => {
       const isDraft    = r.estimate_status !== 'approved';
       const badgeClass = isDraft ? 'status-draft' : 'status-approved';
       const badgeText  = isDraft ? '작성중' : '확정';
+      const displayedDate = formatRecordDate(r.estimate_date || r.created_at);
       return `
-      <div class="record-card p-4">
-        <div class="flex justify-between items-start">
-          <div>
-            <div class="font-black text-slate-900">
-              ${r.customer_name}
-              <span class="status-badge ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="text-xs text-slate-500 mt-0.5">${r.estimate_id} · ${r.project_name||''}</div>
-            ${r.site_name ? `<div class="text-xs text-slate-600 mt-0.5">${r.site_name}</div>` : ''}
+      <article class="record-card">
+        <div class="record-card-top">
+          <h3 class="record-name">${escapeHTML(r.customer_name)}</h3>
+          <strong class="record-amount">${escapeHTML(r.total_amount)}</strong>
+        </div>
+        <div class="record-card-meta">
+          <div class="record-meta-text">
+            <div class="record-meta-line">${escapeHTML(r.estimate_id)}${r.project_name ? ` · ${escapeHTML(r.project_name)}` : ''}</div>
+            ${r.site_name ? `<div class="record-site">${escapeHTML(r.site_name)}</div>` : ''}
+            ${displayedDate ? `<time class="record-date" datetime="${displayedDate.replaceAll('.', '-')}">${displayedDate}</time>` : ''}
           </div>
-          <div class="font-black text-slate-900">${r.total_amount}</div>
+          <span class="status-badge ${badgeClass}">${badgeText}</span>
         </div>
-        <div class="flex gap-2 mt-3">
-          <button onclick="loadRecord('${r.estimate_id}')" class="btn-load flex-1 py-2 rounded-xl text-xs font-black">✏️ 불러오기</button>
-          <button onclick="imageFromList('${r.estimate_id}')" class="btn-pdf py-2 px-3 rounded-xl text-xs font-black">🖼️ 이미지 저장</button>
-          ${isDraft ? `<button onclick="confirmRecord('${r.estimate_id}')" class="btn-confirm py-2 px-3 rounded-xl text-xs font-black">✅ 확정</button>` : ''}
-          <button onclick="deleteRecord('${r.estimate_id}')" class="btn-delete py-2 px-3 rounded-xl text-xs font-black">🗑️</button>
+        <div class="record-actions">
+          <button type="button" onclick="viewEstimateDetails('${r.recordId}')" class="record-action">상세 조회</button>
+          <button type="button" onclick="loadRecord('${r.recordId}')" class="record-action btn-load">불러오기</button>
+          ${isDraft ? `<button type="button" onclick="confirmRecord('${r.recordId}')" class="record-action btn-confirm">확정</button>` : ''}
         </div>
-      </div>
+        <details class="estimate-output estimate-output-record">
+          <summary class="estimate-doc-button">출력 메뉴</summary>
+          <div class="estimate-output-actions">
+            <button type="button" onclick="previewSavedEstimate('${r.recordId}')" class="estimate-doc-button">PDF 미리보기</button>
+            <button type="button" onclick="imageFromList('${r.recordId}')" class="estimate-doc-button">이미지 저장</button>
+          </div>
+        </details>
+      </article>
     `;}).join('');
   }
 
@@ -1176,6 +1209,8 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
       }
     });
     currentNo = header.estimate_id;
+    currentId = data.id;
+    currentRevision = data.revision;
     document.getElementById('estimate-no').innerText = currentNo;
     updateLabels(); calculate();
     const locked = header.estimate_status === 'approved';
@@ -1185,20 +1220,34 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   }
 
   // ── 기록에서 바로 확정 ──
-  function confirmRecord(estimateId) {
+  async function confirmRecord(estimateId) {
     const data = TNS_Storage.load(estimateId);
-    if (!data) return;
-    data.header.estimate_status = 'approved';
-    TNS_Storage.save(data.header, data.lines);
-    renderRecords();
-    showToast('✅ 견적 확정 완료!');
+    if (!cloudSession || !data) return;
+    try {
+      data.header.estimate_status = 'approved';
+      await cloudSession.store.save(data);
+      showToast('서버에서 견적 확정 완료');
+    } catch (error) {
+      showCloudSaveError(error);
+    }
   }
 
-  // ── 삭제 ──
-  function deleteRecord(estimateId) {
-    if(!confirm('삭제할까요?')) return;
-    TNS_Storage.delete(estimateId);
-    renderRecords();
+  async function deleteRecord(estimateId) {
+    const data = TNS_Storage.load(estimateId);
+    if (!cloudSession || !data || !confirm('이 견적서를 삭제할까요?')) return;
+    const dialog = document.getElementById('detail-dialog');
+    const deleteButton = document.getElementById('detail-delete-button');
+    deleteButton.disabled = true;
+    try {
+      await cloudSession.store.remove(estimateId, data.revision);
+      if (dialog.dataset.recordId === estimateId) dialog.close();
+      showToast('서버에서 삭제 완료');
+    } catch (error) {
+      if (dialog.dataset.recordId === estimateId) dialog.close();
+      showCloudSaveError(error);
+    } finally {
+      deleteButton.disabled = false;
+    }
   }
 
   // ── 견적서 wrapper 빌드 후 DOM에 숨겨서 캡처 ──
@@ -1298,11 +1347,83 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     const vatAmt = vatOn ? Math.floor(supply * 0.1) : 0;
     const total  = vatOn ? supply + vatAmt : supply;
     const today  = new Date().toLocaleDateString('ko-KR', {year:'numeric',month:'long',day:'numeric'});
-    const wrapper = buildEstimateWrapper(isApproved, { client, work, memo, vatOn, items, labors, supply, vatAmt, total, today }, false);
+    const wrapper = buildEstimateWrapper(isApproved, { client, work, memo, vatOn, items, labors, supply, vatAmt, total, today, estimateNo: header.estimate_id }, false);
     const dateStr = (header.estimate_date || new Date().toISOString().slice(0,10));
     captureAndSave(wrapper, makeFilename(client, dateStr));
   }
 
+
+  // ── 저장 견적 상세 및 PDF ──
+  function viewEstimateDetails(id) {
+    const record = TNS_Storage.load(id);
+    if (!cloudSession || !record) return;
+    const {header, lines} = record;
+    const info = [
+      ['견적번호', header.estimate_id], ['작성일', formatRecordDate(header.estimate_date || header.created_at)],
+      ['거래처명', header.customer_name], ['업무 구분', header.project_name],
+      ['공사명', header.site_name], ['상태', header.estimate_status === 'approved' ? '확정' : '작성중'],
+      ['부가세', header.vat_on ? '포함' : '별도'], ['합계', header.total_amount], ['메모', header.memo],
+    ];
+    document.getElementById('detail-content').innerHTML = `
+      <dl>${info.map(([label, value]) => `<dt>${label}</dt><dd>${escapeHTML(value || '—')}</dd>`).join('')}</dl>
+      <div class="detail-table"><table>
+        <thead><tr><th>품목</th><th>규격·단위</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>
+        <tbody>${lines.map(line => {
+          const spec = line.line_type === 'labor'
+            ? `${line.labor_people}인 × ${line.labor_days}일` : [line.unit, line.unit2].filter(Boolean).join(' · ');
+          return `<tr><td>${escapeHTML(line.item_name)}</td><td>${escapeHTML(spec)}</td>
+            <td>${escapeHTML(line.quantity)}</td><td>${fmt(num(line.unit_price))}원</td>
+            <td>${fmt(num(line.total_amount))}원</td></tr>`;
+        }).join('')}</tbody></table></div>`;
+    const dialog = document.getElementById('detail-dialog');
+    dialog.dataset.recordId = id;
+    document.getElementById('detail-menu').open = false;
+    document.getElementById('detail-delete-button').onclick = () => deleteRecord(id);
+    document.getElementById('detail-pdf-button').onclick = () => {
+      dialog.close();
+      previewSavedEstimate(id);
+    };
+    if (!dialog.open) dialog.showModal();
+  }
+
+  async function previewCurrentEstimate() {
+    if (!cloudSession) return;
+    if (isLocked) return previewSavedEstimate(currentId);
+    const stored = await saveEstimate('draft');
+    if (!stored) return;
+    closeModal();
+    return previewEstimateRecord(stored);
+  }
+
+  function previewSavedEstimate(id) {
+    const record = TNS_Storage.load(id);
+    if (!cloudSession || !record) return;
+    return previewEstimateRecord(record);
+  }
+
+  function previewEstimateRecord({header, lines}) {
+    const allLines = lines.map(line => {
+      const amt = num(line.total_amount);
+      if (line.line_type === 'labor') {
+        return {isLabor: true, type: line.item_name, people: num(line.labor_people),
+          days: num(line.labor_days), wage: num(line.labor_wage), amt};
+      }
+      return {isLabor: false, name: line.item_name, spec: line.unit, unit: line.unit2,
+        qty: num(line.quantity), price: num(line.unit_price), amt};
+    });
+    const supply = allLines.reduce((sum, line) => sum + line.amt, 0);
+    const vatOn = header.vat_on === true;
+    const total = header.total_amount == null ? (vatOn ? Math.floor(supply * 1.1) : supply) : num(header.total_amount);
+    const data = {client: header.customer_name || '미정', work: header.site_name || header.project_name || '',
+      memo: header.memo, vatOn, allLines, supply, total, vatAmt: vatOn ? total - supply : 0,
+      today: header.estimate_date || '', estimateNo: header.estimate_id};
+    const markup = buildEstimateHTML(header.estimate_status === 'approved', data);
+    const continueWith = page => buildContinuedHeader(
+      '견 적 서', data.client, data.estimateNo, page, total, vatOn);
+    const filename = makeFilename(data.client, header.estimate_date).replace(/[<>:"/\\|?*]/g, '_')
+      .replace(/\.png$/, '.pdf');
+    return EstimatePdf.open(markup, continueWith, filename);
+  }
 
   // ── 문서 공통 데이터 ──
   function getDocData() {
@@ -1355,7 +1476,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     const ROW_STYLE = 'page-break-inside:avoid;break-inside:avoid;';
     // text-align 직접 사용 — html2canvas flex 렌더링 오류 방지
     const td = (align, bold, content, size, extra) =>
-      `<td style="border:1px solid #cbd5e1;padding:6px 8px;font-size:${size||'11px'};vertical-align:middle;text-align:${align};${bold?'font-weight:700;':''}${extra||''};word-break:keep-all;">${content}</td>`;
+      `<td style="border:1px solid #cbd5e1;padding:6px 8px;font-size:${size||'11px'};vertical-align:middle;text-align:${align};${bold?'font-weight:700;':''}${extra||''};word-break:keep-all;">${escapeHTML(content)}</td>`;
 
     return lines.map(line => {
       if (!line.isLabor) {
@@ -1436,8 +1557,8 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
           <div style="font-size:15px;font-weight:900;letter-spacing:3px;color:#0f172a;">${docTitle} <span style="font-size:10px;font-weight:400;color:#64748b;">(계속 ${pageNum}p)</span></div>
         </div>
         <div style="text-align:right;font-size:10px;color:#475569;">
-          <div style="font-weight:700;">${client}</div>
-          <div>${work || ''}</div>
+          <div style="font-weight:700;">${escapeHTML(client)}</div>
+          <div>${escapeHTML(work)}</div>
           <div style="font-weight:900;color:#0f172a;">합계 ￦ ${fmt(total)} ${vatOn ? '(VAT포함)' : '(VAT별도)'}</div>
         </div>
       </div>`;
@@ -1506,7 +1627,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
   }
 
   function buildEstimateHTML(confirmed, extData) {
-    const { client, work, memo, vatOn, allLines, items, labors, supply, vatAmt, total, today } = extData || getDocData();
+    const { client, work, memo, vatOn, allLines, items, labors, supply, vatAmt, total, today, estimateNo } = extData || getDocData();
 
     // ── 1페이지: header + body(품목 전체) + footer ──
     // 콘텐츠 높이에 따라 자동 확장 — overflow:visible 보장
@@ -1531,19 +1652,19 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
                   <tr><td colspan="2" style="background:#0f172a;color:#fff;font-weight:700;font-size:11px;padding:0;"><div style="display:flex;align-items:center;justify-content:center;min-height:28px;">견 적 정 보</div></td></tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">견적번호</div></td>
-                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${currentNo}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${escapeHTML(estimateNo || currentNo)}</div></td>
                   </tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">견적일</div></td>
-                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${today}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${escapeHTML(today)}</div></td>
                   </tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">거래처</div></td>
-                    <td style="border:1px solid #cbd5e1;font-weight:700;font-size:12px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:12px;font-weight:700;">${client}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-weight:700;font-size:12px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:12px;font-weight:700;">${escapeHTML(client)}</div></td>
                   </tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">공사명</div></td>
-                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${work || '-'}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${escapeHTML(work || '-')}</div></td>
                   </tr>
                 </table>
               </td>
@@ -1591,17 +1712,17 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
         </div>
 
         <!-- BODY: 품목 테이블 (row 단위 break-inside:avoid) -->
-        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;table-layout:fixed;">
+        <table data-pdf-items style="width:100%;border-collapse:collapse;margin-bottom:10px;table-layout:fixed;">
           ${buildTableHeader()}
           <tbody>${buildRows(items, labors, allLines)}</tbody>
         </table>
 
         <!-- FOOTER: 합계 + 발행정보 (page-break-inside:avoid로 묶음) -->
-        <div style="page-break-inside:avoid;break-inside:avoid;">
+        <div data-pdf-footer style="page-break-inside:avoid;break-inside:avoid;">
           ${buildSummaryTable(supply, vatAmt, total, vatOn)}
           ${buildMemoBlock(memo)}
           <div style="padding-top:6px;border-top:1px solid #e2e8f0;font-size:9px;color:#94a3b8;text-align:center;">
-            ${SUPPLIER.name} · ${SUPPLIER.tel} · ${SUPPLIER.addr} · 발행일: ${today}
+            ${SUPPLIER.name} · ${SUPPLIER.tel} · ${SUPPLIER.addr} · 발행일: ${escapeHTML(today)}
           </div>
         </div>
       </div>`;
@@ -1663,7 +1784,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
                   <tr><td colspan="2" style="background:#0f172a;color:#fff;font-weight:700;font-size:11px;padding:0;"><div style="display:flex;align-items:center;justify-content:center;min-height:28px;">공 급 받 는 자</div></td></tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">거래처</div></td>
-                    <td style="border:1px solid #cbd5e1;font-weight:700;font-size:12px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:12px;font-weight:700;">${client}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-weight:700;font-size:12px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:12px;font-weight:700;">${escapeHTML(client)}</div></td>
                   </tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">작성일</div></td>
@@ -1675,7 +1796,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
                   </tr>
                   <tr>
                     <td style="border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:11px;white-space:nowrap;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;font-weight:700;white-space:nowrap;">공사명</div></td>
-                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${work || '-'}</div></td>
+                    <td style="border:1px solid #cbd5e1;font-size:11px;padding:0"><div style="display:flex;align-items:center;justify-content:flex-start;min-height:28px;padding:5px 7px;font-size:11px;">${escapeHTML(work || '-')}</div></td>
                   </tr>
                 </table>
               </td>
@@ -1778,25 +1899,32 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     document.getElementById('modal-overlay').classList.remove('show');
   }
 
-  document.addEventListener('focusin', (e) => {
-    if (e.target.matches('input, select, textarea')) document.body.classList.add('keyboard-open');
+  const editingField = '#tab-form input:not([type="checkbox"]), #tab-form textarea, #tab-form select';
+  const touchEditor = matchMedia('(hover: none) and (pointer: coarse)');
+  document.addEventListener('focusin', event => {
+    if (touchEditor.matches && event.target.matches(editingField)) {
+      document.body.classList.add('keyboard-open');
+      if (!event.target.closest('.item-card')) ensureVisible(event.target);
+    }
   });
-  document.addEventListener('focusout', () => {
-    setTimeout(() => {
-      if (!document.activeElement || !document.activeElement.matches('input, select, textarea')) {
-        document.body.classList.remove('keyboard-open');
-      }
-    }, 80);
+  document.addEventListener('focusout', event => {
+    if (event.target.matches(editingField) && !event.relatedTarget?.matches?.(editingField)) {
+      document.body.classList.remove('keyboard-open');
+    }
+  });
+
+  window.visualViewport?.addEventListener('resize', () => {
+    const field = document.activeElement;
+    if (document.body.classList.contains('keyboard-open') && field?.matches(editingField)) {
+      ensureVisible(field);
+    }
   });
 
   // ── 앱 시작 ── (자동복구 제거 / 선택복구 구조)
-  (function() {
+  function showRestoreBanner() {
     const hasSave = (function() {
-      try { return !!localStorage.getItem(AUTO_SAVE_KEY); } catch(e) { return false; }
+      try { return !!localStorage.getItem(autoSaveKey()); } catch(e) { return false; }
     })();
-
-    // 자동저장 유무와 관계없이 항상 빈 품목 1줄 먼저 생성
-    addItem();
 
     if (hasSave) {
       // 선택복구 배너 표시
@@ -1813,7 +1941,7 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
       // 배너 공간 확보용 body 패딩
       document.body.style.paddingTop = '56px';
     }
-  })();
+  }
 
   function doRestoreAutoSave() {
     const banner = document.getElementById('restore-banner');
@@ -1827,5 +1955,6 @@ const STAMP_B64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeUAAAHlCAYAAAD
     startNewEstimate();
   }
 </script>
+<script type="module" src="firebase-session.mjs"></script>
 </body>
 </html>

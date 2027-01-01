@@ -1,0 +1,162 @@
+#cloud-controls [hidden] { display: none !important; }
+#cloud-controls button:disabled { cursor: wait; }
+body:has(#cloud-controls:not([data-state="connected"])) {
+  background: #f1f4f8;
+  margin: 0;
+  padding: 0;
+}
+.cloud-entry, .cloud-entry * {
+  font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+.cloud-entry {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 36px max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left));
+  color: #142640;
+}
+.cloud-login-card {
+  box-sizing: border-box;
+  width: min(100%, 418px);
+  padding: 38px 36px 32px;
+  border: 1px solid #dce4ee;
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 14px 46px #1a365113, 0 2px 5px #1a36510a;
+}
+.cloud-doc-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 17px;
+  background: #132a47;
+}
+.cloud-doc-sheet {
+  position: relative;
+  display: block;
+  width: 19px;
+  height: 25px;
+  border: 1.8px solid #fff;
+  border-radius: 3px;
+}
+.cloud-doc-sheet::after {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 8px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 4px #fff, 0 8px #fff;
+  content: "";
+}
+.cloud-login-card h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.06em;
+}
+.cloud-subtitle { margin: 8px 0 26px; color: #445673; font-size: 16px; font-weight: 600; }
+.cloud-entry button {
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cloud-google-button {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #8493a6;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f2937;
+  padding: 11px 14px;
+}
+.cloud-google-button:not(:disabled):hover, .cloud-google-button:not(:disabled):active { background: #f4f7fb; }
+.cloud-google-button img { display: block; width: 20px; height: 20px; }
+.cloud-entry button:focus-visible, .cloud-entry input:focus-visible {
+  outline: 2px solid #315e98;
+  outline-offset: 3px;
+}
+.cloud-google-button:disabled { opacity: .65; }
+.cloud-login-notice {
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  color: #41546e;
+  background: #f3f6fb;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.cloud-login-notice:not([hidden]) + .cloud-google-button { margin-top: 12px; }
+#cloud-controls[data-state="sign-in-error"] .cloud-login-notice,
+#cloud-controls[data-state="setup-error"] .cloud-login-notice,
+#cloud-controls[data-state="access-error"] .cloud-login-notice {
+  color: #8b341b;
+  background: #fcf2ea;
+}
+.cloud-pending { text-align: left; }
+.cloud-pending h2 { margin: 0 0 6px; font-size: 18px; font-weight: 750; }
+.cloud-pending p { margin: 0 0 14px; font-size: 13px; line-height: 1.65; color: #445673; }
+.cloud-pending label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+.cloud-uid-row { display: flex; align-items: stretch; gap: 8px; }
+.cloud-uid-row input {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ced8e5;
+  border-radius: 8px;
+  background: #f6f8fb;
+  color: #142640;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+.cloud-uid-row button {
+  min-height: 44px;
+  flex: none;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #132a47;
+  color: #fff;
+  font-size: 13px;
+}
+#cloud-copy-status { margin: 6px 0 0; font-size: 12px; }
+#cloud-copy-status:empty { margin: 0; }
+.cloud-account-change {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #254e80;
+  font-size: 13px !important;
+}
+.cloud-account-change:hover { text-decoration: underline; }
+.cloud-access-note {
+  margin: 22px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid #e7ecf3;
+  font-size: 12px;
+  color: #465b74;
+}
+.cloud-login-footer { color: #465b74; font-size: 12px; }
+@media (max-width: 430px) {
+  .cloud-login-card { padding: 31px 23px 25px; border-radius: 18px; }
+  .cloud-login-card h1 { font-size: 30px; }
+  .cloud-entry { gap: 20px; }
+}
